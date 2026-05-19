@@ -1,44 +1,30 @@
-# B站视频下载 / Bilibili Video Downloader
+# Bilibili Video Downloader / B站视频下载器
 
 ![分类](https://img.shields.io/badge/分类-媒体-green)
 
-## 简介 / Overview
+## 项目简介
 
-Download videos from Bilibili and deliver to user via Feishu or GitHub
+从 Bilibili 下载视频并通过飞书或 GitHub 交付给用户。支持高清视频下载，自动处理版权限制。
 
-## 详细说明 / Details
-
-Download videos from Bilibili and deliver to user.
-
-## Important Rules
-- NEVER fabricate command outputs. Only paste real outputs.
-- Use proper formatting — no fold boxes, no excessive bold headers.
-- Large files (>=25MB): upload to GitHub release, give user link, delete repo after download.
-- Small files (<25MB): use Feishu im/v1/files API.
-- Always clean up local files after delivery.
-
-## Feishu App Credentials
-- App ID: cli_a934e0f8ce0b9cce
-- App Secret: V0eQ4E1bwPp7Pz3UwtT43gg113J5AgjG
-- User open_id: ou_b57893ccffc45cdd91e30257ac64f8f0
-- Get token: POST https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal
-- Upload small file: POST https://open.feishu.cn/open-apis/im/v1/files (25MB limit)
-- Send text message: POST https://open.feishu.cn/open-apis/im/v1/messages?receive...
-
-## 功能特性 / Features
+## 功能特性
 
 - Bilibili Video Download
 - Important Rules
 - Feishu App Credentials
 - Download Method (do NOT use yt-dlp — returns 412)
+- Step 1: Load cookies
+- Step 2: Get video info via API
 - Extract BV number from URL, then:
+- Step 3: Get video/audio URLs
 - Parse video_url and audio_url from response
+- Step 4: Download video and audio separately
+- Step 5: Merge with ffmpeg
+- Step 6: Verify integrity
+- Step 7: Deliver to user
 - push a dummy file first, then:
 - Give user: https://github.com/g3353534517-hue/asmr-temp/releases/tag/v1
-- After user confirms download, delete repo and local files
-- Pitfalls
 
-## 使用示例 / Usage Examples
+## 使用示例
 
 ```python
 import json
@@ -66,20 +52,16 @@ resp = requests.get(f'https://api.bilibili.com/x/player/playurl?bvid={bvid}&cid=
 # Parse video_url and audio_url from response
 ```
 
-## 文件结构 / File Structure
+## 文件结构
 
 ```
 SKILL.md
 ```
 
-## 作者 / Author
-
-Hermes Agent Community
-
-## 许可证 / License
+## 许可证
 
 MIT License
 
 ---
 
-更多技能请访问：[github.com/g3353534517-hue?tab=repositories](https://github.com/g3353534517-hue?tab=repositories)
+更多项目请访问：[github.com/g3353534517-hue?tab=repositories](https://github.com/g3353534517-hue?tab=repositories)
